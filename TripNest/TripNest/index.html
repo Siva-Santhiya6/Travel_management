@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TripNest | Holidays in India and abroad</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="logo" href="#home"><i class="fa-solid fa-paper-plane"></i> TripNest</a>
+<nav id="nav"><a href="#destinations">Destinations</a><a href="#packages">Packages</a><a href="#bookings">My bookings</a><a href="#about">About</a></nav>
+<div class="tools">
+<button data-a="wishlist" aria-label="Wishlist"><i class="fa-solid fa-heart"></i> <span id="wishCount">0</span></button>
+<button data-a="theme" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+<button data-a="auth" id="authBtn">Log in</button>
+<button data-a="menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+</div>
+</header>
+<main>
+<section id="home" class="hero">
+<h1>Your next trip starts here</h1>
+<p>Holiday packages across India and the world, planned day by day.</p>
+<form id="search" class="ticket" novalidate>
+<label>From<select name="from"><option value="">Select city</option><option>Chennai</option><option>Madurai</option><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Kolkata</option></select></label>
+<label>To<select name="to" id="toSelect"><option value="">Any destination</option></select></label>
+<label>Depart<input type="date" name="depart"></label>
+<label>Return<input type="date" name="ret"></label>
+<label>Travellers<input type="number" name="people" min="1" max="12" value="2"></label>
+<label>Category<select name="cat" class="cats"></select></label>
+<button class="btn"><i class="fa-solid fa-magnifying-glass"></i> Search trips</button>
+</form>
+</section>
+<section id="destinations">
+<h2>Popular destinations</h2>
+<div class="filters">
+<input id="dQ" type="search" placeholder="Search destinations" aria-label="Search destinations">
+<select id="dType" aria-label="Region"><option value="">India and abroad</option><option>Domestic</option><option>International</option></select>
+<select id="dCat" class="cats" aria-label="Category"></select>
+<select id="dSort" class="sort" aria-label="Sort"></select>
+</div>
+<div id="destGrid" class="grid"></div>
+</section>
+<section id="packages">
+<h2>Featured packages</h2>
+<p id="result" role="status"></p>
+<div class="filters">
+<input id="pQ" type="search" placeholder="Search packages" aria-label="Search packages">
+<select id="pCat" class="cats" aria-label="Category"></select>
+<select id="pSort" class="sort" aria-label="Sort"></select>
+<button class="btn alt" data-a="reset">Clear filters</button>
+</div>
+<div id="packGrid" class="grid"></div>
+</section>
+<section id="bookings">
+<h2>My bookings</h2>
+<div class="filters"><input id="bQ" type="search" placeholder="Search by booking ID" aria-label="Search by booking ID"></div>
+<div id="bookList"></div>
+</section>
+<section>
+<h2>What travellers say</h2>
+<p class="muted">Sample reviews for this demo.</p>
+<div class="grid">
+<blockquote>“The day-wise plan meant we never had to guess what came next.”<cite>Priya, Chennai</cite></blockquote>
+<blockquote>“Our Kerala houseboat day was the calmest holiday we have had.”<cite>Arjun, Bengaluru</cite></blockquote>
+<blockquote>“Clear pricing for two adults and a child. Booking took minutes.”<cite>Meera, Mumbai</cite></blockquote>
+</div>
+</section>
+<section id="about">
+<h2>About TripNest</h2>
+<p>TripNest brings destinations, itineraries and reservations into one place. This is a front-end demonstration: no real bookings or payments are made.</p>
+</section>
+</main>
+<footer>
+<div><b>TripNest</b><p>Travel well, come home rested.</p></div>
+<form id="news" novalidate><label for="email">Get our newsletter</label><div><input id="email" type="email" placeholder="you@example.com"><button class="btn">Subscribe</button></div></form>
+<small>© 2026 TripNest. Demo project.</small>
+</footer>
+<dialog id="modal"><button class="close" data-a="close" aria-label="Close">×</button><div id="box"></div></dialog>
+<div id="toast" popover="manual" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
